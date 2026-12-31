@@ -198,7 +198,7 @@ final class SiteScanner: NSObject, WKNavigationDelegate, WKScriptMessageHandler 
         request(action: "get_live_categories") { json in
             guard let list = json as? [[String: Any]] else { return }
             for entry in list {
-                if let id = entry["category_id"]?.description, let name = entry["category_name"] as? String {
+                if let id = entry["category_id"].map({ String(describing: $0) }), let name = entry["category_name"] as? String {
                     categories[id] = name
                 }
             }
@@ -207,9 +207,9 @@ final class SiteScanner: NSObject, WKNavigationDelegate, WKScriptMessageHandler 
         request(action: "get_live_streams") { json in
             guard let list = json as? [[String: Any]] else { return }
             for entry in list {
-                guard let streamID = entry["stream_id"]?.description, !streamID.isEmpty else { continue }
+                guard let streamID = entry["stream_id"].map({ String(describing: $0) }), !streamID.isEmpty else { continue }
                 let name = entry["name"] as? String ?? "Channel \(streamID)"
-                let groupName = categories[entry["category_id"]?.description ?? ""] ?? (entry["category_name"] as? String ?? "")
+                let groupName = categories[entry["category_id"].map({ String(describing: $0) }) ?? ""] ?? (entry["category_name"] as? String ?? "")
                 let icon = entry["stream_icon"] as? String ?? ""
                 let direct = "\(base.absoluteString)/live/\(self.encoded(user))/\(self.encoded(pass))/\(streamID).m3u8"
                 let c = StreamClassifier.classify(title: name, url: direct, group: groupName, fallbackKind: .live)
@@ -232,7 +232,7 @@ final class SiteScanner: NSObject, WKNavigationDelegate, WKScriptMessageHandler 
         request(action: "get_vod_streams") { json in
             guard let list = json as? [[String: Any]] else { return }
             for entry in list {
-                guard let streamID = entry["stream_id"]?.description, !streamID.isEmpty else { continue }
+                guard let streamID = entry["stream_id"].map({ String(describing: $0) }), !streamID.isEmpty else { continue }
                 let name = entry["name"] as? String ?? "Movie \(streamID)"
                 let container = (entry["container"] as? String ?? "mp4").lowercased()
                 let groupName = entry["category_name"] as? String ?? "Movies"

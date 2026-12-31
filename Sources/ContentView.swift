@@ -420,7 +420,7 @@ struct ContentView: View {
                                         .fill(Color(.secondarySystemBackground))
                                         .frame(width: 170, height: 100)
                                         .overlay {
-                                            Image(systemName: item.sport.symbol)
+                                            Image(systemName: item.sport.icon)
                                                 .font(.title)
                                                 .foregroundStyle(.red.opacity(0.85))
                                         }
@@ -435,7 +435,7 @@ struct ContentView: View {
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(.primary)
                                     .lineLimit(1)
-                                Text(item.countdownText ?? item.displayHost)
+                                Text(item.startTime.map { countdownText(for: $0) } ?? item.displayHost)
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                                     .lineLimit(1)
@@ -470,7 +470,7 @@ struct ContentView: View {
             activePlayerItem = item
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: item.sport.symbol)
+                Image(systemName: item.sport.icon)
                     .font(.title3)
                     .foregroundStyle(.red)
                     .frame(width: 36, height: 36)
@@ -485,7 +485,7 @@ struct ContentView: View {
                         if !item.country.isEmpty {
                             Text(item.country)
                         }
-                        if let countdown = item.countdownText {
+                        if let countdown = item.startTime.map({ countdownText(for: $0) }) {
                             Text(countdown)
                                 .foregroundStyle(.orange)
                         } else {
