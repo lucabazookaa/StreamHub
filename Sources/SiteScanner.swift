@@ -484,7 +484,7 @@ final class SiteScanner: NSObject, WKNavigationDelegate, WKScriptMessageHandler 
       function report(type, u) {
         try { window.webkit.messageHandlers.streamhub.postMessage({ type: type, url: String(u) }); } catch (e) {}
       }
-      function isMedia(u) { return /\.(m3u8|mp4|webm)(\?|$)/i.test(String(u)); }
+      function isMedia(u) { return /\\.(m3u8|mp4|webm)(\\?|$)/i.test(String(u)); }
       var origOpen = XMLHttpRequest.prototype.open;
       XMLHttpRequest.prototype.open = function(method, url) {
         var u = String(url || '');
@@ -545,12 +545,12 @@ final class SiteScanner: NSObject, WKNavigationDelegate, WKScriptMessageHandler 
       document.querySelectorAll('a[href]').forEach(function(a) {
         var href = abs(a.getAttribute('href'));
         var text = (a.innerText || a.getAttribute('title') || '').trim().slice(0, 120);
-        if (/\.m3u8|\.mp4|live|watch|stream|channel|match|game|event|play|ver|en-vivo|pelicula|movie/i.test(href + ' ' + text)) {
+        if (/\\.m3u8|\\.mp4|live|watch|stream|channel|match|game|event|play|ver|en-vivo|pelicula|movie/i.test(href + ' ' + text)) {
           if (s.links.length < 150) s.links.push({ url: href, title: text });
         }
       });
       var html = document.documentElement ? document.documentElement.outerHTML : '';
-      var rx = /https?:[^"'\s<>\\]+?\.m3u8/gi;
+      var rx = /https?:[^"'\\s<>\\\\]+?\\.m3u8/gi;
       var m;
       while ((m = rx.exec(html)) && s.media.length < 100) { pushMedia(m[0]); }
     })();
