@@ -2,11 +2,16 @@ name: StreamHub
 options:
   bundleIdPrefix: com.personal
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "17.0"
 targets:
   StreamHub:
     type: application
     platform: iOS
+    info:
+      path: Info.plist
+      properties:
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
     sources:
       - path: .
         excludes:
