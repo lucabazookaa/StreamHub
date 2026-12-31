@@ -8,7 +8,11 @@ targets:
     type: application
     platform: iOS
     sources:
-      - Sources
+      - path: .
+        excludes:
+          - "*.yml"
+          - "*.md"
+          - ".github/**"
     settings:
       base:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
