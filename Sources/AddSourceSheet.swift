@@ -247,8 +247,7 @@ struct AddSourceSheet: View {
             name: name,
             xtreamUsername: mode == .xtream ? xtreamUser : nil,
             xtreamPassword: mode == .xtream ? xtreamPass : nil
-        ) { [weak self] items, site, error in
-            guard let self = self else { return }
+        ) { items, site, error in
             self.isScanning = false
             if let error = error, items.isEmpty {
                 self.errorText = error
